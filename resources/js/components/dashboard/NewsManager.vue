@@ -166,7 +166,8 @@ async function saveNews() {
     formData.append('slug', form.value.slug);
     formData.append('body', form.value.body);
     formData.append('date', form.value.date);
-    if (form.value.link) formData.append('link', form.value.link);
+    // Always send the link (even empty) so clearing it persists; Laravel converts '' to null.
+    formData.append('link', form.value.link ?? '');
     formData.append('link_new_window', form.value.link_new_window ? '1' : '0');
     if (form.value.image) formData.append('image', form.value.image);
 
