@@ -275,7 +275,7 @@ onMounted(() => {
 
 .press-pdf-link:hover {
     background: var(--white);
-    color: var(--dark);
+    color: var(--black);
 }
 
 .press-event-body {
