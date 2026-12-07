@@ -23,6 +23,7 @@ class UpdatePressEventRequest extends FormRequest
             'description' => ['nullable', 'string'],
             'date' => ['nullable', 'date'],
             'pdf' => ['nullable', 'file', 'mimes:pdf', 'max:20480'],
+            'link' => ['nullable', 'string', 'max:255', 'regex:/^https?:\/\/.+/i'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'images' => ['nullable', 'array'],
             'images.*' => ['image', 'max:10240'],

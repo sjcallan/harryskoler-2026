@@ -53,6 +53,7 @@ interface PressEventItem {
     date: string | null;
     pdf: string | null;
     pdf_url: string | null;
+    link: string | null;
     sort_order: number;
     images: PressImageItem[];
     created_at: string;
@@ -80,6 +81,7 @@ const form = ref({
     publication: '',
     description: '',
     date: '',
+    link: '',
     sort_order: 0,
     pdf: null as File | null,
     removePdf: false,
@@ -135,7 +137,7 @@ function flash(message: string, type: 'success' | 'error' = 'success') {
 function openCreateForm() {
     editingItem.value = null;
     errors.value = {};
-    form.value = { status: 'draft', title: '', slug: '', publication: '', description: '', date: '', sort_order: 0, pdf: null, removePdf: false };
+    form.value = { status: 'draft', title: '', slug: '', publication: '', description: '', date: '', link: '', sort_order: 0, pdf: null, removePdf: false };
     existingImages.value = [];
     newImages.value = [];
     pdfPreviewName.value = null;
@@ -152,6 +154,7 @@ function openEditForm(item: PressEventItem) {
         publication: item.publication ?? '',
         description: item.description ?? '',
         date: item.date ? item.date.substring(0, 10) : '',
+        link: item.link ?? '',
         sort_order: item.sort_order,
         pdf: null,
         removePdf: false,
@@ -217,6 +220,8 @@ async function saveEvent() {
     if (form.value.publication) formData.append('publication', form.value.publication);
     if (form.value.description) formData.append('description', form.value.description);
     if (form.value.date) formData.append('date', form.value.date);
+    // Always send the link (even empty) so clearing it persists.
+    formData.append('link', form.value.link ?? '');
     formData.append('sort_order', String(form.value.sort_order));
 
     if (form.value.pdf) {
@@ -508,6 +513,15 @@ onMounted(fetchEvents);
                         class="min-h-[80px]"
                     />
                     <p v-if="errors.description" class="text-destructive text-xs">{{ errors.description[0] }}</p>
+                </div>
+
+                <div class="space-y-2">
+                    <Label for="press-link">Article Link (optional)</Label>
+                    <Input id="press-link" v-model="form.link" type="url" placeholder="https://example.com/article" />
+                    <p class="text-muted-foreground text-xs">
+                        When set, a "View Press" link appears on the public site and opens in a new window.
+                    </p>
+                    <p v-if="errors.link" class="text-destructive text-xs">{{ errors.link[0] }}</p>
                 </div>
 
                 <!-- PDF Upload -->

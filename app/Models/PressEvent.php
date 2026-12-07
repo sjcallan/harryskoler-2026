@@ -19,6 +19,7 @@ class PressEvent extends Model
         'description',
         'date',
         'pdf',
+        'link',
         'sort_order',
     ];
 
